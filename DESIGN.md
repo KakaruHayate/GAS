@@ -249,7 +249,7 @@ SoulX 与 pc-nsf 的 Mel 即便都是 128 维，采样率、帧格、滤波器�
 
 ### 谐噪分离和音高分析（2026-12-27）
 
-按项目方更新，谐噪分离使用 [AeroSep](https://github.com/KCKT0112/AeroSep)，可选音高分析使用 [libastraf0](https://github.com/KakaruHayate/libastraf0)。新依赖、配置迁移和复现步骤见 [分析工具](docs/ANALYSIS_BACKENDS.md)。AstraF0 由原生 CPU 库执行。AeroSep 使用 ONNX Runtime。两者均不回写宿主最终 F0。AeroSep 的独立分离和后续表情处理分别验收。
+按项目方更新，谐噪分离使用 [AeroSep](https://github.com/KCKT0112/AeroSep)，可选音高分析使用 [libastraf0](https://github.com/KakaruHayate/libastraf0)。新依赖、配置迁移和复现步骤见 [分析工具](docs/ANALYSIS_BACKENDS.md)。AstraF0 由原生 CPU 库执行。AeroSep 使用 Pure Rust。两者均不回写宿主最终 F0。AeroSep 的独立分离和后续表情处理分别验收。
 
 ### 历史 SVS INDEX 依赖快照（2026-12-25，已停用）
 
