@@ -1,0 +1,38 @@
+# Private machine inventory, handoff notes, research assets and stage outputs
+/docs/M0.assets.json
+/HANDOFF.md
+/HANDOFF.md.before-*
+__pycache__/
+*.pyc
+/.local/
+/ui/**/bin/
+/ui/**/obj/
+/tools/host_roll/bin/
+/tools/host_roll/obj/
+
+# Local builds, editor state and personal settings
+/.vs/
+/build/
+/out/
+/CMakeUserPresets.json
+/settings.ini
+*.user
+
+# Voice projects, recordings, rendered audio and model weights
+*.ust
+*.ustx
+*.ustx.bak
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.f32
+*.npy
+*.npz
+*.onnx
+*.onnx.data
+*.gguf
+*.pt
+*.pth
+*.safetensors
+*.oudep

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Use the already built host and the fork's headless Skia test helper.
+       Never run the app or write preferences in the original test directory. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <HostBin>$(ForkRoot)\OpenUtau.Test\bin\Debug\net10.0-windows</HostBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+    <Compile Include="$(ForkRoot)\OpenUtau.UiTest\HeadlessUi.cs" Link="HeadlessUi.cs" />
+    <Reference Include="$(HostBin)\*.dll" />
+    <None Include="$(HostBin)\runtimes\win-x64\native\*.dll" Link="%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckHost" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(HostBin)\OpenUtau.dll') Or !Exists('$(HostBin)\Avalonia.Headless.dll')"
+           Text="Build the fork's OpenUtau.Test in Debug first and set ForkRoot." />
+  </Target>
+</Project>
